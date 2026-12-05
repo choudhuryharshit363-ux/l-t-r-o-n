@@ -29,8 +29,11 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Install Capacitor Android
+        run: npm install @capacitor/core @capacitor/cli @capacitor/android
+
       - name: Add Android platform
-        run: npx --yes --package @capacitor/cli cap add android
+        run: npx cap add android
 
       - name: Sync Capacitor
         run: npx cap sync android
